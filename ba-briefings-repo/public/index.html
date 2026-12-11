@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boots The Gift Stop: BA Briefing Forms</title>
+<meta name="claude:search" content="Mobile-friendly briefing and sign-off forms for brand ambassadors working a Christmas gifting pop-up. Pick a role (BA1 to BA4), read the brief, fill in your details, then sign with your finger on the screen. Also known as a staff briefing acknowledgement or e-signature form.">
+<style>
+:root{--navy:#040447;--ink:#1b1b2f;--mut:#5c5c70;--line:#d6d6e0;--bg:#f4f4f8;--ok:#0a7a3d;--bad:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{background:var(--navy);color:#fff;padding:14px 16px}
+header.top h1{margin:0;font-size:18px}
+header.top p{margin:2px 0 0;font-size:13px;opacity:.8}
+main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+h2{font-size:19px;margin:0 0 8px;color:var(--navy)}
+h3{font-size:16px;margin:14px 0 6px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.menu a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 10px}
+.menu a b{display:block;color:var(--navy);font-size:17px}
+.menu a span{color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=date]{width:100%;font:inherit;padding:12px;border:1px solid #b9b9c9;border-radius:8px;background:#fff}
+input:focus{outline:3px solid #9a9aff;border-color:var(--navy)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px}
+td{border:1px solid var(--line);padding:8px;vertical-align:top}
+.note{font-size:14px;color:var(--mut)}
+.alert{background:#fff4e5;border:1px solid #f0c48a;border-radius:8px;padding:10px;font-size:14px}
+.back{display:inline-block;margin:0 0 10px;color:var(--navy);font-size:15px;text-decoration:none}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:600}
+.check input{width:24px;height:24px;flex:none;margin-top:1px}
+.sig{border:2px dashed #8d8da6;border-radius:10px;background:#fff;position:relative;height:150px;touch-action:none}
+.sig canvas{width:100%;height:100%;display:block;border-radius:10px;touch-action:none}
+.sig .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a0a0b4;pointer-events:none;font-size:14px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;padding:15px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;font-size:17px;margin-top:6px}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.clear{background:none;border:0;color:var(--navy);text-decoration:underline;padding:6px 0;font-size:14px}
+.err{color:var(--bad);font-size:14px;margin:8px 0;font-weight:600}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 10px}
+summary{font-weight:700;cursor:pointer}
+.done{border-color:var(--ok)}
+.tick{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;align-items:center;justify-content:center;font-size:26px}
+pre{white-space:pre-wrap;background:#f0f0f6;border-radius:8px;padding:10px;font-size:13px}
+.sigimg{border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%;height:90px}
+.checklist label{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}
+.checklist input{width:22px;height:22px;flex:none}
+</style>
+</head>
+<body>
+<header class="top"><h1>Boots – The Gift Stop</h1><p>Westfield London · 11–23 Dec 2026 · BA briefing forms</p></header>
+<main id="app"></main>
+
+<script>
+const RULES = [
+ "Max 12 guests inside the unit at once.",
+ "This is a free giveaway: no sales, and no food or drink tasted at the unit.",
+ "The queue never spills into the walkway or across the Boots entrance.",
+ "Disabled guests, buggies and older guests get priority access through the exit side with the Team Leader.",
+ "Only one of BA1–BA3 is off at a time. Don't leave the station until the Team Leader has taken over."
+];
+const SEC = "For fire, an incident or an evacuation, Westfield Security Control is on 020 3371 2411 (or 2412 / 2413). On an alarm, wait for Westfield Security's instructions unless there's immediate danger, and don't use lifts or go back in until cleared.";
+const OPEN = "The unit opens at 11:00, except Sundays (13 and 20 Dec) when it opens at 13:00. Sunday arrival and break times will be confirmed by your Team Leader.";
+const WD = "Weekday (Fri 11, Mon 14–Fri 18, Mon 21–Wed 23)";
+const WE = "Weekend (Sat 12, Sun 13, Sat 19, Sun 20)";
+
+const FORMS = {
+ ba1:{code:"BA1",title:"Spin the Wheel",blurb:"Spin the Wheel, one spin per guest",
+  intro:"You run Spin the Wheel: one spin per guest, a prize every time, and the line kept moving through to the Try-On Station and out to Boots.",
+  updated:"Last updated 9 Dec 2026.",
+  shift:"Your shift is 10:30–19:15. The Team Leader covers Spin the Wheel while you're on a break.",
+  cols:[WD,WE],
+  rows:[["Team brief","10:30–10:45","10:30–10:45"],["Set-up","10:45–11:00","10:45–11:00"],["Morning break","12:00–12:15","11:45–12:00"],["Lunch","13:30–14:00","13:00–13:30"],["Afternoon break","16:30–16:45","17:00–17:15"],["Pack-down and tidy","19:00–19:15","19:00–19:15"]],
+  sections:[
+   {h:"Your station: Spin the Wheel",items:["Guests reach you after the Sampling Bar. Next stop is the Try-On Station, then out front-right to Boots.","One spin per person, about a minute each. Every segment wins.","The wheel has six equal segments. The final prize list is TBC and your Team Leader will brief it before opening.","Hand the prize over as soon as the wheel stops and point the guest on to the Try-On Station.","Tell the Team Leader as soon as any prize runs low. Never spin with an empty segment: pause and get it refilled first.","Keep only working stock at the wheel. The Team Leader brings top-ups from the Green Room.","Keep the station tidy and clear of packaging through the day."]},
+   {h:"Start and end of day",items:["10:30 Team brief: today's prizes, break times, anything new","10:45 Wheel spins freely, all segments stocked, station clean","19:00 Last spins, then pack-down and tidy","Unused prizes handed to the Team Leader for the Green Room"]}],
+  trouble:"Tell the Team Leader straight away. "+SEC},
+ ba2:{code:"BA2",title:"Hotline and queue",blurb:"Gifting Hotline line, plus the main queue on weekdays",
+  intro:"You run the Gifting Hotline line, inviting shoppers to call our remote gift advisor. On weekdays you also run the main queue, and you're the Team Leader's point of contact while they're on a break.",
+  shift:"Your shift is 10:30–19:15. Your breaks are at the same time as the remote hotline advisor (BA4), so the hotline pauses while you're off and the Team Leader covers the queue.",
+  cols:[WD,WE],
+  rows:[["Team brief","10:30–10:45","10:30–10:45"],["Set-up","10:45–11:00","10:45–11:00"],["Morning break","12:30–12:45","12:15–12:30"],["Lunch","14:30–15:00","14:00–14:30"],["Afternoon break","17:00–17:15","17:30–17:45"],["You're the Team Leader's point of contact","12:45–13:00, 15:00–15:30, 17:15–17:30","12:30–12:45, 14:30–15:00, 17:45–18:00"],["Pack-down and tidy","19:00–19:15","19:00–19:15"]],
+  sections:[
+   {h:"Your station: Gifting Hotline",items:["Shoppers stuck for a gift pick up the phone and tell our remote advisor who they're buying for: interests, preferences and budget. The advisor suggests Boots gifts to match.","The hotline line is separate from the main queue. Guests join at the far left, queue up to the wall phone and leave by the lower lane. Nobody needs to join both lines.","Hotline line cap: 6. Keep calls to about 3 minutes.","Clean the handset between every caller.","Before each break, put up the wipe-clean \"Back at __:__\" sign and take it down when you're back. Back-times: weekdays 12:45, 15:00, 17:15; weekends 12:30, 14:30, 17:45.","If the call won't connect or the advisor doesn't answer, put the sign up and tell the Team Leader straight away."]},
+   {h:"Weekdays: the main queue",items:["Guests join front-left, go up the lead-in lane and back and forth through three lanes.","Main queue cap on weekdays: 8.","Release groups of 4–6 through the left entry, keeping to max 12 guests inside.","The route is one way: Sampling Bar, Spin the Wheel, Try-On Station, exit front-right to Boots.","Try-on demos run in 10-minute slots. Booked guests come back to the exit-side check-in.","At weekends BA3 runs the main queue and you stay on the hotline line."]},
+   {h:"Start and end of day",items:["10:30 Team brief: today's hotline back-times, break times, anything new","10:45 Hotline handset clean, \"Back at\" sign at the booth, barriers in place","Test call with the Team Leader before opening","19:00 Close the hotline line, then pack-down and tidy"]}],
+  trouble:"Tell the Team Leader straight away. If they're on a break, you're the point of contact: call them back if needed. "+SEC},
+ ba3:{code:"BA3",title:"Shark Mask trials and queue management",blurb:"Shark LED Mask trials on weekdays, main queue at weekends",
+  intro:"Your role changes with the day: on weekdays you run the Shark LED Mask trials, and at weekends you manage the main queue while a Shark Specialist runs the trials.",
+  shift:"Your shift is 10:30–19:15. The Team Leader covers your station while you're on a break.",
+  cols:[WD,WE],
+  rows:[["Your station","Shark Mask trials","Main queue management"],["Team brief","10:30–10:45","10:30–10:45"],["Set-up","10:45–11:00","10:45–11:00"],["Morning break","12:15–12:30","12:00–12:15"],["Lunch","14:00–14:30","13:30–14:00"],["Afternoon break","16:45–17:00","17:15–17:30"],["Pack-down and tidy","19:00–19:15","19:00–19:15"]],
+  sections:[
+   {h:"Weekdays: Shark Mask trials",items:["Trials run in 10-minute slots, one guest at a time. The hotline BA books slots; booked guests come back to the exit-side check-in.","Give each guest a face wipe before the mask goes on.","Sanitise the mask before and after every trial, following the manufacturer's instructions.","Don't take bookings for your break times: 12:15–12:30, 14:00–14:30 and 16:45–17:00. The Team Leader holds the desk then but doesn't run trials.","The Dyson Specialist runs the Airwrap demos alongside you. Tell the Team Leader if face or sanitising wipes run low.","Hand out skin and hair samples at the Try-On Station as directed."]},
+   {h:"Weekends: main queue management",items:["Guests join front-left, go up the lead-in lane and back and forth through three lanes.","Main queue cap at weekends: 20.","Release groups of 4 through the left entry, keeping to max 12 guests inside.","The route is one way: Sampling Bar, Spin the Wheel, Try-On Station, exit front-right to Boots.","The hotline line is separate and run by BA2. Nobody needs to join both.","15:00–17:00 is the weekend peak, with no Good Life breaks."]},
+   {h:"Start and end of day",items:["10:30 Team brief: your station today, break times, anything new","Weekdays 10:45: mask charged and sanitised, wipes stocked, today's slot list ready","Weekends 10:45: barriers in place and lanes clear of the walkway and Boots entrance","19:00 Last trial or last group released, then pack-down and tidy"]}],
+  trouble:"Tell the Team Leader straight away. Stop a trial at once if a guest feels unwell or uncomfortable. "+SEC}
+};
+
+const $app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDate=s=>{if(!s)return'';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+function store(k,v){try{if(v===undefined){const r=localStorage.getItem(k);return r?JSON.parse(r):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ---------- BA4 content ---------- */
+const BA4 = {
+ code:"BA4",title:"Remote hotline",
+ html:`
+ <div class="card"><h2>At a glance</h2>
+ <p>Your job is to help panicked last-minute shoppers find a Boots gift in about 2–3 minutes, then send them straight into the Boots store next to the stand.</p>
+ <div class="tablewrap"><table><tbody>
+ <tr><td><b>Where shoppers are</b></td><td>Outside Boots, Westfield London (Shepherd's Bush), ground floor. The store is a few steps away.</td></tr>
+ <tr><td><b>Dates</b></td><td>Friday 11 – Wednesday 23 December 2026</td></tr>
+ <tr><td><b>Hotline hours</b></td><td>11am – 7pm (Sundays 13 and 20 Dec: 1pm – 7pm)</td></tr>
+ <tr><td><b>Your role</b></td><td>BA 4 – Hotline answerer, working remotely (off site)</td></tr>
+ <tr><td><b>Campaign line</b></td><td>"For gifts they'll <i>really</i> love"</td></tr></tbody></table></div>
+ <p><b>How the call reaches you:</b> a shopper lifts the red retro phone on the side of The Gift Stop. The call is forwarded to your phone. They describe who they're buying for, you use the gift finder to pick suggestions, and you send them into Boots to buy it.</p>
+ <p><b>What callers can't see:</b> you. They're standing in a busy, noisy shopping centre, often with a queue behind them. Speak clearly, keep energy high and keep it moving.</p></div>
+
+ <div class="card"><h2>Golden rules</h2><ol>
+ <li><b>Answer fast and smile.</b> Pick up within 3 rings. People can hear a smile down the phone.</li>
+ <li><b>Keep it to 2–3 minutes.</b> There may be a queue at the stand. Aim for a decision, not a conversation.</li>
+ <li><b>Three suggestions maximum.</b> More than three and people freeze. Lead with your best one.</li>
+ <li><b>Always end in store.</b> Every call finishes with "Boots is right next to you" and the in-store gift wrapping mention (when it's running).</li>
+ <li><b>Gifting only, never health advice.</b> Don't suggest medicines or answer health, pharmacy or skin-condition questions. Send those to the Boots pharmacy team in store.</li>
+ <li><b>Don't promise stock or prices.</b> Prices and offers can change and the gift finder shows website stock, not what's on the shelf. Say "it should be in store" and "check the price on the shelf".</li>
+ <li><b>Don't take personal details.</b> No names, numbers or addresses. "My sister, 30, loves yoga" is all you need.</li>
+ <li><b>Stay on brand.</b> Only suggest Boots products. Never mention other shops.</li>
+ <li><b>Never leave the line unattended.</b> No voicemail. If you need to step away, tell the on-site Team Leader first so the "Back in … mins" sign goes up.</li></ol></div>
+
+ <div class="card"><h2>The call script</h2>
+ <p>Use these lines word for word until you're comfortable, then make them your own. The five steps stay the same on every call.</p>
+ <h3>1. Answer (5 seconds)</h3>
+ <p>"Hello, you're through to the Boots SOS Gift Hotline! Who are we finding the perfect present for today?"</p>
+ <p>If they sound unsure what to do: "No problem! Just tell me a bit about the person you're buying for, and I'll suggest a few Boots gifts they'll really love."</p>
+ <h3>2. Find out about them (30–60 seconds)</h3>
+ <p>You need four things. Ask only what they haven't already told you.</p>
+ <div class="tablewrap"><table><tbody>
+ <tr><td><b>Who</b></td><td>"Who's the lucky person? Mum, partner, friend, secret Santa?"</td></tr>
+ <tr><td><b>Age</b></td><td>"Roughly how old are they?"</td></tr>
+ <tr><td><b>What they're into</b></td><td>"What do they love? Any hobbies, or something they're always buying for themselves?"</td></tr>
+ <tr><td><b>Budget</b></td><td>"And what sort of budget are we working with?"</td></tr></tbody></table></div>
+ <p>Useful follow-ups if you need more:</p>
+ <ul><li>"Are they more of a pamper person, a fragrance person or a gadget person?"</li><li>"Do they have a favourite scent or brand?"</li><li>"Is this the main present or a stocking filler?"</li></ul>
+ <h3>3. Look it up (while you talk)</h3>
+ <p>Type a short description into the gift finder, for example: <i>mum, 60s, loves gardening, about £30</i>. Keep the caller with you while it loads: "Ooh, great – give me two seconds, I've got some ideas coming up…"</p>
+ <h3>4. Suggest (60 seconds)</h3>
+ <p>Give your best idea first, with one reason it suits them. Then offer one or two backups.</p>
+ <p>"My top pick for her would be <b>[product]</b>. It's around <b>[price]</b>, and it's perfect because <b>[reason linked to what they told you]</b>."</p>
+ <p>"If you fancy something different, there's also <b>[product 2]</b>, or for a bit less, <b>[product 3]</b>."</p>
+ <p>If there's an offer on it, mention it: "And it's on <b>[offer]</b> at the moment, so check the shelf for that."</p>
+ <h3>5. Close and send them in store (20 seconds)</h3>
+ <p>"Brilliant! Boots is right next to you – just head straight in and ask a member of the team if you can't spot it."</p>
+ <p>On days when gift wrapping is running in store, add: "And don't forget, Boots are offering gift wrapping in store, so it'll be ready to give."</p>
+ <p>Sign off: "Happy shopping, and Merry Christmas from Boots!"</p>
+ <p>If they're still stuck, give them one clear pick: "If I had to choose one, I'd go for <b>[product]</b>. You can't go wrong."</p>
+ <details><summary>Example call</summary>
+ <p><b>You:</b> Hello, you're through to the Boots SOS Gift Hotline! Who are we finding the perfect present for today?</p>
+ <p><b>Caller:</b> Erm, my brother-in-law. I've got no idea what to get him.</p>
+ <p><b>You:</b> Don't worry, that's what we're here for. Roughly how old is he?</p>
+ <p><b>Caller:</b> Late thirties.</p><p><b>You:</b> And what's he into?</p>
+ <p><b>Caller:</b> Gym, football, he's always on his phone.</p><p><b>You:</b> Perfect. What sort of budget?</p>
+ <p><b>Caller:</b> About twenty-five quid.</p>
+ <p><b>You:</b> Lovely, give me two seconds… Okay, my top pick would be [men's grooming gift set]. It's around [price] and it's a great one for someone who's always at the gym. If you'd rather go techy, there's [gadget], or for a bit less, [stocking filler].</p>
+ <p><b>Caller:</b> Ooh, the first one sounds good.</p>
+ <p><b>You:</b> Great choice! Boots is right next to you, so head straight in and ask the team if you can't spot it. They're doing gift wrapping in store today too, so it'll be ready to go. Happy shopping, and Merry Christmas from Boots!</p></details></div>
+
+ <div class="card"><h2>Tricky calls</h2>
+ <p>Stay friendly, keep it short, and bring every call back to a gift or a polite goodbye.</p>
+ <div class="tablewrap"><table><thead><tr><th>Situation</th><th>What to say or do</th></tr></thead><tbody>
+ <tr><td><b>Caller says it's a real emergency</b></td><td>"This line can't reach the emergency services. Please hang up and dial 999 from a mobile, or ask the Boots team next to you for help." Then message the on-site Team Leader straight away.</td></tr>
+ <tr><td><b>Health, medicine or skin questions</b></td><td>"I'm only able to help with gift ideas, but the Boots pharmacy team in store can help with that. They're just next to you."</td></tr>
+ <tr><td><b>"How much is it?" / "Is it in stock?"</b></td><td>"It's usually around [price], but check the shelf for today's price and offers. The team in store can check stock for you."</td></tr>
+ <tr><td><b>Wants to buy or order over the phone</b></td><td>"I can't take orders on this line, but it's all in Boots right next to you."</td></tr>
+ <tr><td><b>Asks for a discount or freebie</b></td><td>"I don't have codes on the hotline, but check the shelves for offers, and have a go at Spin to Win at the stand."</td></tr>
+ <tr><td><b>Can't decide / keeps going</b></td><td>Pick one for them: "If I had to choose, I'd go for [product]. Head in and have a look."</td></tr>
+ <tr><td><b>Very vague ("just someone")</b></td><td>Offer a safe crowd-pleaser in their budget: a gift set, fragrance or stocking filler.</td></tr>
+ <tr><td><b>Child on the line</b></td><td>Be warm and keep it simple. Ask who they're buying for and suggest something low-cost. Don't ask their name or age.</td></tr>
+ <tr><td><b>Silence or a prank call</b></td><td>"Hello, you're through to the Boots SOS Gift Hotline!" twice. If there's still nothing, say "I'll let you go – Merry Christmas!" and hang up.</td></tr>
+ <tr><td><b>Rude or abusive caller</b></td><td>"I'm going to end the call now. Merry Christmas." Hang up and tell the Team Leader. You don't have to put up with abuse.</td></tr>
+ <tr><td><b>Complaint about Boots</b></td><td>Listen briefly, don't argue or promise anything: "I'm sorry about that. The store team will be able to help you properly."</td></tr>
+ <tr><td><b>Asks who you are / is it a real person?</b></td><td>"Yes, I'm a real person! I'm part of the Boots Gift Stop team, helping with gift ideas."</td></tr>
+ <tr><td><b>Call drops or you can't hear</b></td><td>Don't call the number back. Message the Team Leader so the on-site team can help the shopper and try the phone.</td></tr>
+ <tr><td><b>Gift finder isn't working</b></td><td>Keep going from memory: offer a gift set or fragrance in their budget and send them in store. Tell the Team Leader after the call.</td></tr>
+ </tbody></table></div></div>
+
+ <div class="card"><h2>Your shift</h2>
+ <h3>Before 11am</h3>
+ <div class="checklist">
+ <label><input type="checkbox"> Set up somewhere quiet, with a headset and a phone or laptop fully charged and on charge.</label>
+ <label><input type="checkbox"> Check voicemail is switched off and Do Not Disturb is off.</label>
+ <label><input type="checkbox"> Open the gift finder, press <b>Next caller</b> and tick <b>Gift wrapping in store today</b> if it's running.</label>
+ <label><input type="checkbox"> Read today's offers and priority products from the Team Leader.</label>
+ <label><input type="checkbox"> Take the test call from the red phone when the on-site team rings through. Check you can both hear clearly.</label>
+ <label><input type="checkbox"> Message the Team Leader: "Hotline ready."</label></div>
+ <h3>Breaks</h3>
+ <ul><li>Agree your break times with the Team Leader before the shift starts.</li><li>Before you go, message the Team Leader so the "Back in … mins" sign goes up. Only leave once they confirm.</li><li>When you're back, message "Hotline back on" so the sign comes down.</li></ul>
+ <h3>Logging calls</h3>
+ <p>After each call, add one line to the call log (time, who and age, budget, what you suggested, going in store?). It takes 10 seconds and gives Boots their results. Don't record names or phone numbers.</p>
+ <h3>At 7pm</h3>
+ <ul><li>Send the Team Leader your number of calls and any standout moments or feedback.</li><li>Flag anything that went wrong (dropped calls, gift finder issues, products that weren't in store).</li></ul></div>
+
+ <div class="card"><h2>Key contacts</h2>
+ <p>The on-site Team Leader is your first call for anything during the shift.</p>
+ <div class="tablewrap"><table><thead><tr><th>Role</th><th>Name</th><th>Number</th></tr></thead><tbody>
+ <tr><td>On-site Team Leader</td><td>Ask at brief</td><td></td></tr>
+ <tr><td>Hotline queue BA (on site)</td><td>Ask at brief</td><td></td></tr>
+ <tr><td>Good Life Events – Production</td><td>Ollie Daniels</td><td>07847 322715</td></tr></tbody></table></div></div>`
+};
+
+/* ---------- views ---------- */
+function menu(){
+ $app.innerHTML='<div class="card"><h2>Pick your role</h2><p class="note">Read your brief, fill in your details, then sign with your finger. Each role has its own link, so bookmark yours.</p></div><div class="menu">'
+ +['ba1','ba2','ba3'].map(k=>`<a href="#${k}"><b>${FORMS[k].code}: ${esc(FORMS[k].title)}</b><span>${esc(FORMS[k].blurb)}</span></a>`).join('')
+ +`<a href="#ba4"><b>BA4: Remote hotline</b><span>Hotline answerer, working remotely</span></a></div>`;
+}
+
+function sigPad(id){
+ return `<div class="sig" id="${id}"><canvas></canvas><div class="ph">Sign here with your finger</div></div><button type="button" class="clear" data-clear="${id}">Clear signature</button>`;
+}
+const pads={};
+function initPad(id){
+ const wrap=document.getElementById(id),cv=wrap.querySelector('canvas'),ph=wrap.querySelector('.ph');
+ const ctx=cv.getContext('2d');let drawing=false,has=false,last=null;
+ function size(){const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;const img=has?cv.toDataURL():null;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.scale(dpr,dpr);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0a0a40';if(img){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=img}}
+ size();window.addEventListener('resize',size);
+ const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;last=pt(e);ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fill();has=true;ph.style.display='none'});
+ cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=pt(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+ const end=()=>{drawing=false};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ pads[id]={has:()=>has,data:()=>cv.toDataURL('image/png'),clear:()=>{ctx.clearRect(0,0,cv.width,cv.height);has=false;ph.style.display='flex'}};
+}
+
+function formView(key){
+ const f=FORMS[key];const isBA4=key==='ba4';
+ const code=isBA4?BA4.code:f.code, title=isBA4?BA4.title:f.title;
+ let body='';
+ if(isBA4){body=BA4.html}
+ else{
+  body=`<div class="card"><p>${esc(f.intro)}</p>${f.updated?`<p class="note">${esc(f.updated)}</p>`:''}</div>
+  <div class="card"><h2>Shift and breaks</h2><p>${esc(f.shift)}</p>
+  <div class="tablewrap"><table><thead><tr><th></th>${f.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${f.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i==0?'<b>'+esc(c)+'</b>':esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note">${esc(OPEN)}</p></div>`
+  +f.sections.map(s=>`<div class="card"><h2>${esc(s.h)}</h2>${ul(s.items)}</div>`).join('')
+  +`<div class="card"><h2>Rules for everyone</h2>${ul(RULES)}</div>
+  <div class="card"><h2>If something goes wrong</h2><p>${esc(f.trouble)}</p></div>`;
+ }
+ const saved=store('ba-draft-'+key)||{};
+ $app.innerHTML=`<a class="back" href="#">‹ All roles</a>
+ <div class="card" style="background:var(--navy);color:#fff;border:0"><div style="font-size:13px;opacity:.8">${esc(code)} Briefing Form</div><div style="font-size:22px;font-weight:700">${esc(title)}</div></div>
+ ${body}
+ <div class="card" id="signcard"><h2>Your details and sign-off</h2>
+ <label for="f-name">Name</label><input id="f-name" type="text" autocomplete="name" value="${esc(saved.name||'')}">
+ <label for="f-mob">Mobile</label><input id="f-mob" type="tel" autocomplete="tel" value="${esc(saved.mob||'')}">
+ <label for="f-days">Days working</label><input id="f-days" type="text" placeholder="e.g. Fri 11, Sat 12, Mon 14" value="${esc(saved.days||'')}">
+ <label for="f-tl">Briefed by (Team Leader)</label><input id="f-tl" type="text" value="${esc(saved.tl||'')}">
+ <label for="f-date">Date briefed</label><input id="f-date" type="date" value="${esc(saved.date||today())}">
+ <label class="check"><input type="checkbox" id="f-ack"><span>I have read this brief and understand my role.</span></label>
+ <label>Brand ambassador signature</label>${sigPad('pad-ba')}
+ <label style="margin-top:18px">Team Leader signature</label>
+ <p class="note" style="margin:0 0 6px">Hand your phone to your Team Leader to sign here once they have briefed you.</p>${sigPad('pad-tl')}
+ <div class="err" id="err" role="alert"></div>
+ <button class="btn" id="submit" type="button">Sign and submit</button></div>`;
+ initPad('pad-ba');initPad('pad-tl');
+ document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>pads[b.dataset.clear].clear());
+ const ids=['name','mob','days','tl','date'];
+ const draft=()=>{const o={};ids.forEach(i=>o[i]=document.getElementById('f-'+i).value);store('ba-draft-'+key,o)};
+ ids.forEach(i=>document.getElementById('f-'+i).addEventListener('input',draft));
+ document.getElementById('submit').onclick=()=>{
+  const v=i=>document.getElementById('f-'+i).value.trim();
+  const err=document.getElementById('err');
+  const miss=[];
+  if(!v('name'))miss.push('your name');if(!v('mob'))miss.push('your mobile');if(!v('days'))miss.push('days working');if(!v('tl'))miss.push('Team Leader name');if(!v('date'))miss.push('date briefed');
+  if(miss.length){err.textContent='Please fill in: '+miss.join(', ')+'.';return}
+  if(!document.getElementById('f-ack').checked){err.textContent='Please tick to confirm you have read the brief.';return}
+  if(!pads['pad-ba'].has()){err.textContent='Please sign in the Brand ambassador box.';return}
+  if(!pads['pad-tl'].has()){err.textContent='The Team Leader needs to sign too.';return}
+  const rec={form:code+' Briefing Form: '+title,name:v('name'),mob:v('mob'),days:v('days'),tl:v('tl'),date:v('date'),signedAt:new Date().toISOString(),sigBA:pads['pad-ba'].data(),sigTL:pads['pad-tl'].data()};
+  const all=store('ba-signed')||[];all.push(rec);if(!store('ba-signed',all)){/* storage unavailable, ignore */}
+  receipt(rec);
+ };
+}
+
+function receipt(r){
+ const when=new Date(r.signedAt);
+ const stamp=when.toLocaleString('en-GB',{dateStyle:'full',timeStyle:'short'});
+ const text=`SIGNED: ${r.form}\nBoots – The Gift Stop, Westfield London, 11–23 Dec 2026\nName: ${r.name}\nMobile: ${r.mob}\nDays working: ${r.days}\nBriefed by: ${r.tl}\nDate briefed: ${fmtDate(r.date)}\nI have read this brief and understand my role: Yes\nSigned by BA and Team Leader on screen: ${stamp}`;
+ $app.innerHTML=`<div class="card done" style="text-align:center"><div class="tick">✓</div><h2 style="margin-top:10px">Signed and recorded</h2><p>${esc(r.form)}</p><p class="note">Signed ${esc(stamp)}</p></div>
+ <div class="card"><h2>Your record</h2>
+ <p><b>Name:</b> ${esc(r.name)}<br><b>Mobile:</b> ${esc(r.mob)}<br><b>Days working:</b> ${esc(r.days)}<br><b>Briefed by:</b> ${esc(r.tl)}<br><b>Date briefed:</b> ${esc(fmtDate(r.date))}</p>
+ <p class="note" style="margin-bottom:2px">Brand ambassador signature</p><img class="sigimg" alt="Brand ambassador signature" src="${r.sigBA}">
+ <p class="note" style="margin-bottom:2px">Team Leader signature</p><img class="sigimg" alt="Team Leader signature" src="${r.sigTL}"></div>
+ <div class="card"><h2>Send it to your Team Leader</h2>
+ <p class="note">This page does not email anything by itself. Take a screenshot of this screen, or copy the text below and send it by WhatsApp or text.</p>
+ <pre id="rtext">${esc(text)}</pre>
+ <button class="btn sec" id="copy" type="button">Copy text</button><div class="note" id="cmsg" style="text-align:center"></div>
+ <button class="btn" id="again" type="button" style="margin-top:14px">Back to all roles</button></div>`;
+ document.getElementById('copy').onclick=async()=>{
+  const m=document.getElementById('cmsg');
+  try{await navigator.clipboard.writeText(text);m.textContent='Copied.'}
+  catch(e){const s=window.getSelection(),rg=document.createRange();rg.selectNodeContents(document.getElementById('rtext'));s.removeAllRanges();s.addRange(rg);m.textContent='Text selected. Press and hold to copy.'}
+ };
+ document.getElementById('again').onclick=()=>{location.hash='';route()};
+ window.scrollTo(0,0);
+}
+
+function route(){
+ const h=location.hash.replace('#','').toLowerCase();
+ if(FORMS[h]||h==='ba4')formView(h);else menu();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
